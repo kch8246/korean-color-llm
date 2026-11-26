@@ -141,6 +141,14 @@ def main(folder, pool_path="item_pool_v0.3.json", out="survey_out"):
                 row["tau_human_vs_draft"] = round(tau(order, gt), 3)
         summ.append(row)
     S = pd.DataFrame(summ)
+    # 문항 요지(논문 부록용 짧은 설명)를 붙여 문항 번호만으로도 내용을 알 수 있게 한다
+    gist_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "items", "survey_item_gist.csv")
+    if os.path.exists(gist_path):
+        G = pd.read_csv(gist_path, encoding="utf-8-sig")
+        S = S.merge(G, on="item_id", how="left")
+        cols = list(S.columns)
+        cols.insert(cols.index("subset") + 1, cols.pop(cols.index("item_gist")))
+        S = S[cols]
     S.to_csv(os.path.join(out, "human_item_summary.csv"), index=False, encoding="utf-8-sig")
 
     # 정답 점검: 선택 문항은 최빈 응답, 순위 문항은 순서 비교
