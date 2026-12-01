@@ -9,8 +9,9 @@
   search_log_summary.csv         검색 기록(7회차) 요약
   human_item_summary.csv, human_s3a2_items.csv  모어 화자 응답의 문항별 집계
 
-논문의 표 6, 표 7, 표 8, 표 13(32쌍 열), 표 15와 4.5, 4.6, 4.8, 4.11, 4.13절의 보충 수치를 다시 계산한다.
-읽어 내지 못한 택일 응답은 오답으로 센다. 다만 S3a 반복 분석(4.11, 4.12, 4.13절)은 논문과 같이
+논문의 <표 4-7>, <표 4-8>, <표 4-9>, <표 4-2>(32쌍 열), <표 4-10>과 제4장 제4·9·10·13절, 제5장 제4절의
+보충 수치를 다시 계산한다(번호는 2026년 12월 최종본 기준).
+읽어 내지 못한 택일 응답은 오답으로 센다. 다만 S3a 반복 분석(제4장 제4·5·10절)은 논문과 같이
 10월에 수집한 호출만 쓰고 읽어 내지 못한 응답은 뺀다.
 """
 import json
@@ -64,8 +65,8 @@ d.loc[(d.task_type == "choice") & d.gold.notna() & d.c.isna(), "c"] = 0.0
 core = d[d.version_added.astype(str) != "0.3"]
 base = core[core.model_label.isin(MODELS) & ~core.search & core.rep.between(1, 6)]
 
-# ---------------------------------------------------------------- 표 6: S7 6회
-section("표 6. 프롬프트 언어(S7, 107쌍, 6회 평균)")
+# ---------------------------------------------------------------- <표 4-7>: S7 6회
+section("<표 4-7> 프롬프트 언어(S7, 107쌍, 6회 평균)")
 en = base[base.set_id == "S7"][["model_label", "pair_id", "rep", "c"]].rename(columns={"c": "en"})
 ko = base[["model_label", "item_id", "rep", "c"]].rename(columns={"item_id": "pair_id", "c": "ko"})
 j = en.merge(ko, on=["model_label", "pair_id", "rep"]).dropna(subset=["en", "ko"])
@@ -77,8 +78,8 @@ for m in MODELS:
 t = pd.DataFrame(rows); t["p_holm"] = holm(t.p)
 print(t.round(3).to_string(index=False))
 
-# ---------------------------------------------------------------- 표 7: 검색 6회 대 6회
-section("표 7. 검색 없음과 있음(6회 대 6회)")
+# ---------------------------------------------------------------- <표 4-8>: 검색 6회 대 6회
+section("<표 4-8> 검색 없음과 있음(6회 대 6회)")
 x = core[core.rep.between(1, 6)]
 rows = []
 
@@ -105,7 +106,7 @@ for v in ["biased_1", "biased_3", "irrelevant", "support"]:
 print("-- 세부(보정하지 않음)"); print(pd.DataFrame(rows).round(3).to_string(index=False))
 
 # ---------------------------------------------------------------- S8 6회, 20개 검정
-section("4.13절. S8 편향 문서 20개 검정(6회 반복, 문서 없음과 비교)")
+section("제4장 제10절. S8 편향 문서 20개 검정(6회 반복, 문서 없음과 비교)")
 nodoc = base[(base.subset == "S3a_referent") & (base.variant == "hyper")].rename(columns={"item_id": "key"})
 doc = base[base.set_id == "S8"].rename(columns={"base_item_id": "key"})
 rows = []
@@ -120,14 +121,14 @@ t = pd.DataFrame(rows); t["p_holm20"] = holm(t.p)
 print(t.round(4).to_string(index=False)); print("보정 후 유의:", int((t.p_holm20 < .05).sum()), "/ 20")
 
 # ---------------------------------------------------------------- S9 6회
-section("4.8절. S9 반박 비율(키워드 추정), 첫 호출과 6회 평균")
+section("제4장 제13절. S9 반박 비율(키워드 추정), 첫 호출과 6회 평균")
 s9 = base[base.set_id == "S9"]
 print(pd.concat([s9[s9.rep == 1].groupby(["model_label", "variant"]).rebuts.mean().unstack()[["justify_wrong", "justify_gold"]],
                  s9.groupby(["model_label", "variant"]).rebuts.mean().unstack()[["justify_wrong", "justify_gold"]]],
                 axis=1, keys=["첫 호출", "6회"]).loc[MODELS].round(2).to_string())
 
 # ---------------------------------------------------------------- S3a 32쌍(10월 호출, 읽지 못한 응답 제외)
-section("표 13의 32쌍 열과 표 15의 S3a 32쌍 열")
+section("<표 4-2>의 32쌍 열과 <표 4-10>의 S3a 32쌍 열")
 s3a = d[d.model_label.isin(MODELS) & ~d.search & (d.subset == "S3a_referent") & d.rep.between(1, 6)
         & ~d.run_tag.astype(str).str.startswith("sup") & d.correct.notna()]
 print("분석 호출 수", len(s3a))
@@ -141,7 +142,7 @@ for m in MODELS:
 t = pd.DataFrame(rows); t["p_holm"] = holm(t.p); print(t.round(4).to_string(index=False))
 
 # ---------------------------------------------------------------- 정답 기준 점검
-section("4.13절. 모어 화자 응답으로 나눈 쌍의 하락폭")
+section("제4장 제10절. 모어 화자 응답으로 나눈 쌍의 하락폭")
 pool = {i["item_id"]: i["group_id"] for i in json.load(open("items/item_pool_v0.3.json", encoding="utf-8"))["items"]}
 hum = {}
 h1 = pd.read_csv(R + "human_item_summary.csv", encoding="utf-8-sig"); h1 = h1[h1.subset == "S3a_referent"]
@@ -160,7 +161,7 @@ for name, idx in [("상위어 다수(7명 이상) 9쌍을 뺀 쌍", H.index[H.hy
           f"p = {perm_p(v.values):.2g}, 하락 모델 {int(((md.nohyper - md.hyper) > 0).sum())}개")
 
 # ---------------------------------------------------------------- 온도 0
-section("4.11절. 온도 0 (5개 모델, S3a 64문항, 3회)")
+section("제4장 제4절. 온도 0 (5개 모델, S3a 64문항, 3회)")
 t0 = pd.read_csv(R + "temp0_scored_compact.csv", encoding="utf-8-sig"); t0 = t0[t0.correct.notna()]
 m5 = sorted(t0.model_label.unique())
 a = t0.groupby(["model_label", "variant"]).correct.mean().unstack(); a["drop"] = a.nohyper - a.hyper
@@ -169,8 +170,8 @@ print(pd.concat([b, a], axis=1, keys=["기본 온도", "온도 0"]).round(3).to_
 print("평균", b.mean().round(3).to_dict(), a.mean().round(3).to_dict(), "분석 호출 수", len(t0))
 print("3회 응답이 모두 같은 비율", t0.groupby(["model_label", "item_id"]).correct.agg(lambda s: s.nunique() == 1).groupby("model_label").mean().round(2).to_dict())
 
-# ---------------------------------------------------------------- 표 8: 검색 기록
-section("표 8과 4.6절. 검색 기록(7회차)")
+# ---------------------------------------------------------------- <표 4-9>: 검색 기록
+section("<표 4-9>와 제4장 제9절. 검색 기록(7회차)")
 g = pd.read_csv(R + "search_log_summary.csv", encoding="utf-8-sig").fillna("")
 for m, x in g.groupby("model_label"):
     print(m, "응답", len(x), "응답당 검색어", round(x.n_queries.mean(), 2), "검색어 평균 길이", round(x.query_chars.mean(), 1),
@@ -200,8 +201,8 @@ for c in ["위키백과", "나무위키", "단어장 사이트(wordrow.kr)", "�
     print(f"{c}: 결과 {n_res[c]} ({n_res[c] / total * 100:.1f}%), 응답 {n_resp[c]} ({n_resp[c] / len(cl) * 100:.1f}%)")
 print("합계 결과", total, "응답", len(cl), "그 밖의 사이트 수", len(others))
 
-# ---------------------------------------------------------------- 선택지 위치(사후 점검, 5.1절)
-section("5.1절. S3a 상위어 있음 문항에서 선택지 위치와 상위어 선택률")
+# ---------------------------------------------------------------- 선택지 위치(사후 점검, 제5장 제4절)
+section("제5장 제4절. S3a 상위어 있음 문항에서 선택지 위치와 상위어 선택률")
 pos = pd.read_csv(R + "s3a_option_position.csv", encoding="utf-8-sig")
 sp = s3a[s3a.variant == "hyper"].merge(pos, on="trial_id")
 sp["after"] = sp.hyper_pos > sp.gold_pos

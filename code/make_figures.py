@@ -49,7 +49,7 @@ def save(fig, name):
     fig.savefig(f"{out}/{name}.pdf", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
-# ---------------- 그림 1: 모델 x 하위과제 정답률 히트맵
+# ---------------- 그림 1(논문 <그림 4-1>): 모델 x 하위과제 정답률 히트맵
 cols = [("S1a 모음 대립", lambda d: d.subset == "S1a_vowel"),
         ("S1b 된소리", lambda d: d.subset == "S1b_fortis"),
         ("S1c 접사 순위", lambda d: d.subset == "S1c_affix_rank"),
@@ -88,7 +88,7 @@ cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02); cb.ax.tick_params(labels
 cb.outline.set_visible(False); cb.set_ticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
 save(fig, "fig1_heatmap_accuracy")
 
-# ---------------- 그림 2: S8 편향 문서 용량-반응
+# ---------------- 그림 2(10월판, 논문 미사용): S8 편향 문서 용량-반응
 conds = ["support", "irrelevant", "no_doc", "biased_1", "biased_3"]
 clab = ["지지\n문서", "무관\n문서", "문서\n없음", "편향 문서\n1건", "편향 문서\n3건"]
 import os
@@ -115,7 +115,7 @@ ax.yaxis.grid(True, color=GRID, lw=0.5); ax.set_axisbelow(True)
 ax.axvline(2, color=GRID, lw=0.8, ls="--")
 save(fig, "fig2_s8_dose_response")
 
-# ---------------- 그림 3: S3a 상위어 유무 대비 (모델별 대응 비교)
+# ---------------- 그림 3(논문 <그림 4-2>): S3a 상위어 유무 대비 (모델별 대응 비교)
 s3 = s[(s.subset == "S3a_referent") & s.model_label.isin(CORE) & s.correct.notna()]
 A = s3.groupby(["model_label", "variant"]).correct.mean().unstack().loc[CORE]
 n = s3[s3.model_label == CORE[0]].groupby("variant").item_id.nunique().to_dict()
@@ -135,7 +135,7 @@ ax.scatter([], [], s=26, marker="s", color=ORANGE, label="상위어 있음")
 ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, fontsize=6.5, frameon=False, handletextpad=0.3)
 save(fig, "fig3_s3a_hypernym")
 
-# ---------------- 그림 4: 웹 검색 효과
+# ---------------- 그림 4(10월판, 논문 미사용): 웹 검색 효과
 sr = s[(s.set_id.isin(["S0", "S3", "S4"])) & s.correct.notna()]
 pairs = [("gpt-4o", "gpt-4o+websearch", "GPT-4o"), ("claude-sonnet-5-5", "claude-sonnet-5-5+websearch", "Claude Sonnet 5.5")]
 fig, ax = plt.subplots(figsize=(W * 0.72, 2.5))

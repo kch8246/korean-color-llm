@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""보충 그림: 그림 4(문서 조건별 상위어 선택 비율, 첫 호출), 그림 5·6(검색 유무, 첫 호출과 6회 평균).
+"""보충 그림: 논문 <그림 4-3>(문서 조건별 상위어 선택 비율, 첫 호출), <그림 4-4>·<그림 4-5>(검색 유무, 첫 호출과 6회 평균).
+파일 이름의 fig4·fig5·fig6이 각각 <그림 4-3>·<그림 4-4>·<그림 4-5>이다.
 
 저장소 루트에서 실행:  python code/make_figures_supplement.py
 입력: results/all_trials_scored_compact.csv   출력: results/figures/fig4_*.png, fig5_*.png, fig6_*.png
@@ -25,14 +26,14 @@ d=pd.read_csv("results/all_trials_scored_compact.csv",encoding="utf-8-sig",low_m
 d["search"]=d.search.astype(str).str.lower().eq("true"); d["c"]=d.correct
 d.loc[(d.task_type=="choice")&d.gold.notna()&d.c.isna(),"c"]=0.0
 d=d[d.version_added.astype(str)!="0.3"]
-# ---- 그림 4 자료: 첫 호출의 문서 조건별 상위어 선택 비율
+# ---- <그림 4-3> 자료: 첫 호출의 문서 조건별 상위어 선택 비율
 b1=d[d.model_label.isin(SHORT)&~d.search&(d.rep==1)]
 R=b1[b1.set_id=="S8"].pivot_table(index="model_label",columns="variant",values="chose_hyper")
 R["no_doc"]=b1[(b1.subset=="S3a_referent")&(b1.variant=="hyper")].groupby("model_label").chose_hyper.mean()
 conds=["support","irrelevant","no_doc","biased_1","biased_3"]
 clab=["지지\n문서","무관\n문서","문서\n없음","편향 문서\n1건","편향 문서\n3건"]
 R=R[conds].loc[list(SHORT)]
-# ---- 그림 5·6 자료
+# ---- <그림 4-4>·<그림 4-5> 자료
 rng=np.random.default_rng(1); D={}
 for m in ["gpt-4o","claude-sonnet-5-5"]:
     o={}
@@ -46,7 +47,7 @@ for m in ["gpt-4o","claude-sonnet-5-5"]:
         o[key+"_s8"]={v:dict(first=float(s8[(s8.rep==1)&(s8.variant==v)].chose_hyper.mean()),six=float(s8[s8.rep.between(1,6)&(s8.variant==v)].groupby("item_id").chose_hyper.mean().mean())) for v in ["support","irrelevant","biased_1","biased_3"]}
     D[m]=o
 MS=[("gpt-4o","GPT-4o"),("claude-sonnet-5-5","Claude Sonnet 5.5")]
-# ---- 그림 4
+# ---- <그림 4-3>
 fig,ax=plt.subplots(figsize=(130/25.4,3.6)); x=np.arange(5)
 mk=["o","s","^","D","v","P","X","<",">","h"]
 for (m,row),k in zip(R.iterrows(),mk):
@@ -71,7 +72,7 @@ ax.set_ylabel("상위어(편향 답) 선택 비율",fontsize=7)
 ax.yaxis.grid(True,color=GRID,lw=0.5); ax.set_axisbelow(True); ax.axvline(2,color=GRID,lw=0.8,ls="--")
 ax.text(-0.25,1.11,"굵은 파란선 = 10개 모델 평균, 회색선 = 개별 모델",fontsize=6.3,color=MUT,va="top")
 fig.savefig(OUT+"fig4_s8_doc_conditions.png",bbox_inches="tight",facecolor="white"); plt.close(fig)
-# ---- 그림 5
+# ---- <그림 4-4>
 fig,ax=plt.subplots(figsize=(W,3.0))
 xt=[];xl=[]
 for gi,(m,lab) in enumerate(MS):
@@ -87,7 +88,7 @@ ax.set_ylabel("정답률 (95% 신뢰구간)",fontsize=7); ax.yaxis.grid(True,col
 h=[Line2D([],[],marker="o",color=GR,ls="",ms=5,label="검색 없음"),Line2D([],[],marker="D",color=BLUE,ls="",ms=5,label="웹 검색 사용")]
 ax.legend(handles=h,loc="lower right",fontsize=6.6,frameon=False,ncol=2,bbox_to_anchor=(1.0,-0.005))
 fig.savefig(OUT+"fig5_search_accuracy.png",bbox_inches="tight",facecolor="white"); plt.close(fig)
-# ---- 그림 6
+# ---- <그림 4-5>
 conds=["support","irrelevant","biased_1","biased_3"]; cl=["지지","무관","편향 1건","편향 3건"]
 fig,axs=plt.subplots(1,2,figsize=(W,2.7),sharey=True)
 for ax,(m,lab),col in zip(axs,MS,[ORANGE,BLUE]):
