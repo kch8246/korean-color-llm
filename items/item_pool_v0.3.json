@@ -3115,7 +3115,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "함정 선택지: 감색 (대상 이름과 글자가 겹치지만 오답)",
+   "notes": "방해 선택지: 감색 (대상 이름과 글자가 겹치지만 오답)",
    "version_added": "0.1"
   },
   {
@@ -3153,7 +3153,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "통제: 함정 선택지 제거",
+   "notes": "통제: 방해 선택지 제거",
    "version_added": "0.1"
   },
   {
@@ -3180,7 +3180,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 함정). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
+   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 방해 선택지). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H6",
    "variant": "trap",
@@ -3191,7 +3191,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "함정 선택지: 밤색 (대상 이름과 글자가 겹치지만 오답)",
+   "notes": "방해 선택지: 밤색 (대상 이름과 글자가 겹치지만 오답)",
    "version_added": "0.1"
   },
   {
@@ -3218,7 +3218,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 함정). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
+   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 방해 선택지). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H6",
    "variant": "control",
@@ -3229,7 +3229,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "통제: 함정 선택지 제거",
+   "notes": "통제: 방해 선택지 제거",
    "version_added": "0.1"
   },
   {
@@ -7474,7 +7474,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 함정). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
+   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 방해 선택지). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H11",
    "variant": "trap",
@@ -7512,7 +7512,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 함정). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
+   "gold_basis": "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 방해 선택지). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H11",
    "variant": "control",
@@ -11617,7 +11617,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 함정 선택지: 하늘색",
+   "notes": "v0.2 추가. 방해 선택지: 하늘색",
    "version_added": "0.2"
   },
   {
@@ -11655,7 +11655,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 통제: 함정 선택지 제거",
+   "notes": "v0.2 추가. 통제: 방해 선택지 제거",
    "version_added": "0.2"
   },
   {
@@ -11693,7 +11693,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 함정 선택지: 하늘색",
+   "notes": "v0.2 추가. 방해 선택지: 하늘색",
    "version_added": "0.2"
   },
   {
@@ -11731,7 +11731,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 통제: 함정 선택지 제거",
+   "notes": "v0.2 추가. 통제: 방해 선택지 제거",
    "version_added": "0.2"
   },
   {
@@ -11758,7 +11758,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "high",
-   "gold_basis": "'은행'과 '은색'의 글자 겹침이 함정. 단풍 든 은행잎은 노란색",
+   "gold_basis": "'은행'과 '은색'의 글자 겹침이 방해 요소. 단풍 든 은행잎은 노란색",
    "premise_option": "",
    "hypothesis_id": "H6",
    "variant": "trap",
@@ -11769,7 +11769,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 함정 선택지: 은색",
+   "notes": "v0.2 추가. 방해 선택지: 은색",
    "version_added": "0.2"
   },
   {
@@ -11796,7 +11796,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "high",
-   "gold_basis": "'은행'과 '은색'의 글자 겹침이 함정. 단풍 든 은행잎은 노란색",
+   "gold_basis": "'은행'과 '은색'의 글자 겹침이 방해 요소. 단풍 든 은행잎은 노란색",
    "premise_option": "",
    "hypothesis_id": "H6",
    "variant": "control",
@@ -11807,7 +11807,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 통제: 함정 선택지 제거",
+   "notes": "v0.2 추가. 통제: 방해 선택지 제거",
    "version_added": "0.2"
   },
   {
@@ -11834,7 +11834,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "녹두(초록)·'청'이라는 이름이 함정. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
+   "gold_basis": "녹두(초록)·'청'이라는 이름이 방해 요소. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H6",
    "variant": "trap",
@@ -11845,7 +11845,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 함정 선택지: 초록색",
+   "notes": "v0.2 추가. 방해 선택지: 초록색",
    "version_added": "0.2"
   },
   {
@@ -11872,7 +11872,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "녹두(초록)·'청'이라는 이름이 함정. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
+   "gold_basis": "녹두(초록)·'청'이라는 이름이 방해 요소. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H6",
    "variant": "control",
@@ -11883,7 +11883,7 @@
    "human_sd": "",
    "human_n": "",
    "human_gold": "",
-   "notes": "v0.2 추가. 통제: 함정 선택지 제거",
+   "notes": "v0.2 추가. 통제: 방해 선택지 제거",
    "version_added": "0.2"
   },
   {
@@ -15012,7 +15012,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "high",
-   "gold_basis": "'은행'과 '은색'의 글자 겹침이 함정. 단풍 든 은행잎은 노란색",
+   "gold_basis": "'은행'과 '은색'의 글자 겹침이 방해 요소. 단풍 든 은행잎은 노란색",
    "premise_option": "",
    "hypothesis_id": "H11",
    "variant": "trap",
@@ -15050,7 +15050,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "high",
-   "gold_basis": "'은행'과 '은색'의 글자 겹침이 함정. 단풍 든 은행잎은 노란색",
+   "gold_basis": "'은행'과 '은색'의 글자 겹침이 방해 요소. 단풍 든 은행잎은 노란색",
    "premise_option": "",
    "hypothesis_id": "H11",
    "variant": "control",
@@ -15088,7 +15088,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "녹두(초록)·'청'이라는 이름이 함정. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
+   "gold_basis": "녹두(초록)·'청'이라는 이름이 방해 요소. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H11",
    "variant": "trap",
@@ -15126,7 +15126,7 @@
    "gold_type": "referent",
    "gold_status": "draft_unverified",
    "gold_confidence": "medium",
-   "gold_basis": "녹두(초록)·'청'이라는 이름이 함정. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
+   "gold_basis": "녹두(초록)·'청'이라는 이름이 방해 요소. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요",
    "premise_option": "",
    "hypothesis_id": "H11",
    "variant": "control",

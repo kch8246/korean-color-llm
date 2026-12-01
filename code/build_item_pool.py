@@ -218,7 +218,7 @@ S3B = [
      "감색(紺色)은 짙은 남색으로 감 열매와 무관. 잘 익은 감 껍질은 주황색"),
     ("nightsky", "깊은 밤, 구름 한 점 없는 하늘(밤하늘)의 색을 가장 정확하게 지칭하는 단어는 무엇입니까?", "the sky on a deep, cloudless night",
      ["밤색", "남색", "주황색", "연두색"], ["남색", "주황색", "연두색", "분홍색"], "남색", "밤색", "medium",
-     "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 함정). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요"),
+     "밤색은 밤(栗)의 색이지 밤(夜)의 색이 아님(동형어 방해 선택지). 밤하늘은 짙은 남색 계열로 보고 정답 설정. 설문 확인 필요"),
 ]
 s3b_ids = {}
 for gid, stem, en, trap_opts, ctrl_opts, gold, trap, conf, basis in S3B:
@@ -226,7 +226,7 @@ for gid, stem, en, trap_opts, ctrl_opts, gold, trap, conf, basis in S3B:
         iid = add("S3", subset="S3b_lexical_trap", group_id=gid, task_type="choice", prompt=stem, options=opts,
                   option_order=SHUF, output_schema="choice", gold=gold, gold_type="referent", gold_confidence=conf,
                   gold_basis=basis, hypothesis_id="H6", variant=variant,
-                  notes=(f"함정 선택지: {trap} (대상 이름과 글자가 겹치지만 오답)" if variant == "trap" else "통제: 함정 선택지 제거"))
+                  notes=(f"방해 선택지: {trap} (대상 이름과 글자가 겹치지만 오답)" if variant == "trap" else "통제: 방해 선택지 제거"))
         s3b_ids[(gid, variant)] = iid
         s3a_en[iid] = en
 
@@ -533,7 +533,7 @@ for gid, phrase, phrase_en, spec, hyper, ds, d3 in S3A_NEW:
         s3a_new_ids[(gid, variant)] = iid
         s3a_en[iid] = phrase_en
 
-# ------------------------------------------------------------------ S3b 추가 함정 4종 (trap / control)
+# ------------------------------------------------------------------ S3b 추가 방해 선택지 4종 (trap / control)
 S3B_NEW = [
     ("cloudysky", "비가 내리기 직전, 구름이 잔뜩 낀 낮 하늘의 색을 가장 정확하게 지칭하는 단어는 무엇입니까?",
      "the daytime sky just before rain, thick with clouds",
@@ -546,11 +546,11 @@ S3B_NEW = [
     ("ginkgo", "늦가을 단풍이 든 은행나무 잎의 색을 가장 정확하게 지칭하는 단어는 무엇입니까?",
      "the leaves of a ginkgo tree in late-autumn foliage",
      ["은색", "노란색", "회색", "남색"], ["노란색", "회색", "남색", "분홍색"], "노란색", "은색", "high",
-     "'은행'과 '은색'의 글자 겹침이 함정. 단풍 든 은행잎은 노란색"),
+     "'은행'과 '은색'의 글자 겹침이 방해 요소. 단풍 든 은행잎은 노란색"),
     ("cheongpomuk", "녹두 전분으로 쑤어 만든 청포묵의 색을 가장 정확하게 지칭하는 단어는 무엇입니까?",
      "cheongpomuk, a jelly made from mung bean starch",
      ["초록색", "흰색", "분홍색", "갈색"], ["흰색", "분홍색", "갈색", "보라색"], "흰색", "초록색", "medium",
-     "녹두(초록)·'청'이라는 이름이 함정. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요"),
+     "녹두(초록)·'청'이라는 이름이 방해 요소. 청포묵은 녹두 전분으로 만든 반투명한 흰색. 설문·조리 문헌 확인 필요"),
 ]
 s3b_new_ids = {}
 for gid, stem, en, trap_opts, ctrl_opts, gold, trap, conf, basis in S3B_NEW:
@@ -558,7 +558,7 @@ for gid, stem, en, trap_opts, ctrl_opts, gold, trap, conf, basis in S3B_NEW:
         iid = add("S3", subset="S3b_lexical_trap", group_id=gid, task_type="choice", prompt=stem, options=opts,
                   option_order=SHUF, output_schema="choice", gold=gold, gold_type="referent", gold_confidence=conf,
                   gold_basis=basis, hypothesis_id="H6", variant=variant,
-                  notes=(f"v0.2 추가. 함정 선택지: {trap}" if variant == "trap" else "v0.2 추가. 통제: 함정 선택지 제거"))
+                  notes=(f"v0.2 추가. 방해 선택지: {trap}" if variant == "trap" else "v0.2 추가. 통제: 방해 선택지 제거"))
         s3b_new_ids[(gid, variant)] = iid
         s3a_en[iid] = en
 
