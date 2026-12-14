@@ -1,8 +1,8 @@
 # korean-color-llm
 
-한국어 색채 어휘 처리에 나타나는 거대언어모델의 어휘 의미 지식과 맥락 민감성 — 석사학위논문(동의대학교 대학원 인공지능학과, 김찬호)의 실험 코드와 자료.
+거대언어모델의 한국어 색채 어휘 의미 지식과 맥락 민감성에 관한 연구 — 석사학위논문(동의대학교 대학원 인공지능학과, 김찬호)의 실험 코드와 자료.
 
-Code and data for a master's thesis on how LLMs handle Korean color terms and how their judgments shift with context (answer options, external documents).
+Code and data for the master's thesis "A Study on Large Language Models’ Semantic Knowledge of Korean Color Terms and Context Sensitivity": how LLMs handle Korean color terms and how their judgments shift with context (answer options, external documents).
 
 논문의 표·그림·절 번호는 2026년 12월 최종본(장별 번호, 예: <표 4-1>, 제4장 제2절) 기준입니다.
 
