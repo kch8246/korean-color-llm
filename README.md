@@ -13,7 +13,7 @@ Code and data for the master's thesis "A Study on Large Language Models’ Seman
 - `results/` 모델 응답 채점 결과, 모어 화자 응답의 문항별 집계, 사전 점검 결과, 그림.
   - `all_trials_scored_compact.csv`: 본 실험과 2026년 11월 보충 실험의 채점 결과(전체 10개 모델과 검색 조건, 31,144회 응답, 프롬프트·응답 원문 제외).
   - `temp0_scored_compact.csv`(온도 0 점검), `search_log_summary.csv`(검색 질의·출처 요약), `s3a_option_position.csv`(S3a 상위어 있음 문항에서 상위어와 정답이 놓인 선택지 위치).
-  - `s3a_scored_reps.csv`(S3a 6회 반복), `s3a2_scored.csv`(S3a 확장 16쌍): 이 두 파일에는 프롬프트와 응답 원문이 들어 있습니다.
+  - `s3a_scored_reps.csv`(S3a 6회 반복), `s3a2_scored.csv`(S3a 확장 16쌍): 이 두 파일에는 프롬프트와 응답 원문이 들어 있습니다. 단, HCX-005와 HCX-007은 응답 원문(`response_text`, `reasoning_text`)을 비우고 채점 결과(`parsed`, `answer`, `correct` 등)만 두었습니다.
   - `accuracy_by_subtask_rep1.csv`: 첫 호출의 모델별 하위 과제 정답률(<표 4-1>, <그림 4-1>, 부록 표 11·12).
   - `human_item_summary.csv`(모어 화자 52문항의 문항별 집계와 문항 요지, 부록 표 7), `human_s3a2_items.csv`(확장 16문항, <표 4-3>), `gold_audit.csv`(초안 정답과 모어 화자 응답이 다른 문항).
   - `dictionary_check_79.csv`: 정답의 사전 점검 79문항(부록 표 9·10).
@@ -54,5 +54,6 @@ Code and data for the master's thesis "A Study on Large Language Models’ Seman
 
 ## 주의
 - 정답은 연구자가 정한 초안이며, 모어 화자 12명의 점검 방법은 논문 제3장 제5절, 결과는 제4장 제5절과 제7절에 있습니다.
-- 전체 원 응답 파일(`trials.jsonl`, 프롬프트·응답 원문 포함)과 응답자 개별 응답 파일은 용량과 개인정보 때문에 포함하지 않았습니다. S3a 반복·확장 실험의 응답 원문만 위 두 CSV에 들어 있습니다.
+- 전체 원 응답 파일(`trials.jsonl`, 프롬프트·응답 원문 포함)과 응답자 개별 응답 파일은 용량과 개인정보 때문에 포함하지 않았습니다. S3a 반복·확장 실험의 응답 원문만 위 두 CSV에 들어 있습니다(HCX 두 모델 제외).
+- 이 저장소의 모델 응답과 채점 결과는 논문의 재현과 검증을 위한 것입니다. 언어모델의 학습이나 개발에 사용하지 마십시오. 각 응답의 이용 조건은 해당 제공사의 약관을 따릅니다.
 - 모델 버전과 서비스는 2026년 10~11월 기준입니다.
